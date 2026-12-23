@@ -128,6 +128,6 @@ def calculate_orbit(position, velocity, orbit_type):
     # return the 3D satellite orbit visualization
     return(fig, energy_fig, orbital_period, perigee_altitude)
 if __name__ == "__main__":
-    fig, energy_fig = calculate_orbit(position, velocity, orbit_type)
+    fig, energy_fig, orbital_period, perigee_altitude = calculate_orbit(position, velocity, orbit_type)
     fig.show()
     energy_fig.show()
