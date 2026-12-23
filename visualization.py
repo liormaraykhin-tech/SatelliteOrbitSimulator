@@ -15,6 +15,7 @@ def plot_orbit(positions_array,earth_radius, perigee_position,apogee_position,pe
     x_positions=positions_array[:,0]
     y_positions=positions_array[:,1]
     z_positions=positions_array[:,2]
+    print("Minimum altitude:", (np.min(np.linalg.norm(positions_array, axis=1)) - earth_radius) / 1000, "km")
     start_x=positions_array[0][0]
     start_y = positions_array[0][1]
     start_z = positions_array[0][2]
@@ -101,11 +102,12 @@ def plot_orbit(positions_array,earth_radius, perigee_position,apogee_position,pe
 
     # Initialize an empty satellite trail to be updated during animation
     trail=go.Scatter3d(
-        x=[],
-        y=[],
-        z=[],
+        x=[start_x],
+        y=[start_y],
+        z=[start_z],
         mode="lines",
         name="Satellite Trail",
+        showlegend=True,
         line=dict(color="yellow", width=5),
     )
     fig.add_trace(trail)
@@ -212,6 +214,7 @@ def plot_orbit(positions_array,earth_radius, perigee_position,apogee_position,pe
     fig.update_layout(
         title=f"Satellite Orbit Simulator — {orbit_type.upper()} | Orbital Period: {orbital_period / 60:.2f} min",
         title_x=0.5,
+
         scene=dict(aspectmode="data" ,
                    bgcolor="#152238",
                    xaxis=dict(showbackground=False),
@@ -229,6 +232,10 @@ def plot_orbit(positions_array,earth_radius, perigee_position,apogee_position,pe
     fig.update_layout(updatemenus=[
                       dict(
                       type="buttons",
+                      bgcolor="#17243A",
+                       font=dict(color="#F1F5F9"),
+                       bordercolor="#00D4FF",
+                       showactive=False,
                       buttons=[
                           # Play the animation with a 100 ms frame duration
                           dict(
